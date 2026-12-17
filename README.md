@@ -1,3 +1,7 @@
+# youtube-auto
+
+> **Fork 說明**：本 repo 基於開源專案 [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)（原作者 Harry，MIT License，見 [LICENSE](LICENSE)），為其 fork／副本，用於個人自動化短影音流程實驗。本 repo 與上游的主要差異為公開前清理：移除了上游隨附的字型檔與背景音樂 mp3（授權來源不明／專有字型），改為使用者自備（見下方「背景音樂」「字幕字体」）。其餘功能與文件主要來自上游，功勞歸原作者與上游貢獻者；問題請優先參考上游 repo。
+
 <div align="center">
 <h1 align="center">MoneyPrinterTurbo 💸</h1>
 
@@ -368,11 +372,13 @@ MoneyPrinterTurbo
 
 用于视频的背景音乐，位于项目的 `resource/songs` 目录下。
 
-> 当前项目里面放了一些默认的音乐，来自于 YouTube 视频，如有侵权，请删除。
+> 本 repo **不隨附任何音樂檔案**（公開前已移除上游來源不明的 mp3）。請自行放入你有權使用的音樂（例如 YouTube Audio Library、Pixabay Music、Free Music Archive 等免費授權來源，並遵守各來源的授權條款與署名要求），詳見 `resource/songs/README.md`。音樂檔已被 `.gitignore` 排除，不會被提交。
 
 ## 字幕字体 🅰
 
-用于视频字幕的渲染，位于项目的 `resource/fonts` 目录下，你也可以放进去自己的字体。
+用于视频字幕的渲染，位于项目的 `resource/fonts` 目录下。
+
+> 本 repo **不隨附任何字型檔案**（公開前已移除 Microsoft YaHei、STHeiti 等專有字型與來源不明字型）。請自行放入你有權使用的字型，建議使用開源字型，例如 [Noto Sans TC / Noto Sans SC](https://fonts.google.com/noto)（SIL Open Font License），詳見 `resource/fonts/README.md`。字型檔已被 `.gitignore` 排除，不會被提交。
 
 ## 常见问题 🤔
 
