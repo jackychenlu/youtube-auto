@@ -34,3 +34,24 @@ debug_*.py
 test_*.py
 !test/services/test_*.py
 streamlit.log
+
+# --- 公開前清理：避免再次提交設定/金鑰/第三方素材 ---
+config.toml
+.env
+.env.*
+!.env.example
+*.cookie
+cookies.txt
+cookie.txt
+# 字型與音樂由使用者自備，不進版控（保留 .gitkeep 與 README 說明）
+resource/fonts/*.ttf
+resource/fonts/*.otf
+resource/fonts/*.ttc
+resource/fonts/*.woff
+resource/fonts/*.woff2
+resource/songs/*.mp3
+resource/songs/*.wav
+resource/songs/*.m4a
+resource/songs/*.flac
+resource/songs/*.ogg
+.claude/
