@@ -1,3 +1,14 @@
+# youtube-auto
+
+> **Fork notice**: This repository is a fork/copy of the open-source project
+> [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
+> (original author Harry, MIT License, see [LICENSE](LICENSE)), used for
+> personal short-video automation experiments. Main difference from upstream:
+> bundled font files and background-music mp3s were removed before
+> publication (proprietary/unknown licensing) and must be supplied by the
+> user. Features and docs are mostly upstream; credit goes to the original
+> author and contributors.
+
 <div align="center">
 <h1 align="center">MoneyPrinterTurbo 💸</h1>
 
@@ -446,3 +457,4 @@ Click to view the [`LICENSE`](LICENSE) file
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=harry0703/MoneyPrinterTurbo&type=Date)](https://star-history.com/#harry0703/MoneyPrinterTurbo&Date)
+

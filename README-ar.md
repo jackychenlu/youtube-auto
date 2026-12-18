@@ -1,3 +1,11 @@
+# youtube-auto
+
+> **ملاحظة**: هذا المستودع نسخة (fork) من مشروع
+> [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
+> مفتوح المصدر (المؤلف الأصلي Harry، رخصة MIT، انظر [LICENSE](LICENSE)).
+> أُزيلت الخطوط وملفات الموسيقى المرفقة قبل النشر ويجب على المستخدم
+> توفيرها بنفسه. الفضل في الميزات والوثائق يعود للمؤلف الأصلي والمساهمين.
+
 <div align="center">
 <h1 align="center">MoneyPrinterTurbo 💸</h1>
 
@@ -414,3 +422,4 @@ Trying to load the model directly from the local cache, if it exists.
 ## تاريخ النجوم (Star History)
 
 [![Star History Chart](https://api.star-history.com/svg?repos=harry0703/MoneyPrinterTurbo&type=Date)](https://star-history.com/#harry0703/MoneyPrinterTurbo&Date)
+
