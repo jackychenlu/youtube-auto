@@ -16,6 +16,10 @@ services:
     container_name: "moneyprinterturbo-api"
     ports:
       - "127.0.0.1:8080:8080"
+    # 容器內要監聽所有介面，對外範圍由上面的 ports 限制在本機。
+    # 從主機呼叫 API 前，請先在 config.toml 的 [app] 設定 api_key。
+    environment:
+      MPT_API_HOST: "0.0.0.0"
     command: [ "python3", "main.py" ]
     volumes: *common-volumes
     restart: always
