@@ -1019,6 +1019,8 @@ def gemini_tts(
             return None
         
         # 导出为MP3格式
+        # 輸出目錄可能還不存在（例如全新 clone 後的 storage/temp），先建立再寫檔。
+        os.makedirs(os.path.dirname(os.path.abspath(voice_file)), exist_ok=True)
         audio_segment.export(voice_file, format="mp3")
         
         logger.info(f"completed, output file: {voice_file}")

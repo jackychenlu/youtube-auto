@@ -15,7 +15,7 @@ You can run the tests using Python’s built-in `unittest` framework:
 
 ```bash
 # Run all tests
-python -m unittest discover -s test
+python -m unittest discover -s test -t .
 
 # Run a specific test file
 python -m unittest test/services/test_video.py
@@ -42,3 +42,6 @@ To add tests for other components, follow these guidelines:
 ## Test Resources
 
 Place any resource files required for testing in the `test/resources` directory.
+
+Fonts are not bundled with this repository. Tests that need a font file should
+use `test/services/fonts.py`, which relies on the font shipped with Pillow.

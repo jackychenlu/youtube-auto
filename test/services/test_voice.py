@@ -385,8 +385,12 @@ class TestVoiceService(unittest.TestCase):
                 )
                 return _Response(tone.raw_data)
 
-        voice_file = f"{temp_dir}/tts-gemini-Zephyr.mp3"
-        subtitle_file = f"{temp_dir}/tts-gemini-Zephyr.srt"
+        # 指到尚未建立的子目錄，驗證 gemini_tts 會自行建立輸出目錄。
+        output_root = tempfile.TemporaryDirectory()
+        self.addCleanup(output_root.cleanup)
+        output_dir = os.path.join(output_root.name, "not-created-yet")
+        voice_file = os.path.join(output_dir, "tts-gemini-Zephyr.mp3")
+        subtitle_file = os.path.join(output_dir, "tts-gemini-Zephyr.srt")
         text = "Gemini subtitle generation should work now. Testing multiple lines."
 
         with patch("google.generativeai.configure"), patch(
@@ -400,6 +404,7 @@ class TestVoiceService(unittest.TestCase):
             )
 
         self.assertIsNotNone(sub_maker)
+        self.assertGreater(os.path.getsize(voice_file), 0)
         self.assertEqual(
             getattr(sub_maker, "subs", []),
             ["Gemini subtitle generation should work now", "Testing multiple lines"],

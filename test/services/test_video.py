@@ -23,6 +23,7 @@ from app.models.schema import MaterialInfo
 from app.services import state as sm
 from app.services import video as vd
 from app.utils import utils
+from test.services.fonts import write_test_font
 
 resources_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "resources")
 
@@ -566,37 +567,28 @@ class TestVideoService(unittest.TestCase):
     
     def test_wrap_text(self):
         """test text wrapping function"""
-        try:
-            font_path = os.path.join(utils.font_dir(), "STHeitiMedium.ttc")
-            if not os.path.exists(font_path):
-                self.fail(f"font file not found: {font_path}")
-                
+        with tempfile.TemporaryDirectory() as temp_dir:
+            font_path = write_test_font(temp_dir)
+
             # test english text wrapping
-            test_text_en = "This is a test text for wrapping long sentences in english language"
-            
-            wrapped_text_en, text_height_en = vd.wrap_text(
-                text=test_text_en,
+            wrapped_text_en, _ = vd.wrap_text(
+                text="This is a test text for wrapping long sentences in english language",
                 max_width=300,
                 font=font_path,
-                fontsize=30
+                fontsize=30,
             )
-            print(wrapped_text_en, text_height_en)
             # verify text is wrapped
             self.assertIn("\n", wrapped_text_en)
-            
+
             # test chinese text wrapping
-            test_text_zh = "这是一段用来测试中文长句换行的文本内容，应该会根据宽度限制进行换行处理"
-            wrapped_text_zh, text_height_zh = vd.wrap_text(
-                text=test_text_zh,
+            wrapped_text_zh, _ = vd.wrap_text(
+                text="这是一段用来测试中文长句换行的文本内容，应该会根据宽度限制进行换行处理",
                 max_width=300,
                 font=font_path,
-                fontsize=30
-            )   
-            print(wrapped_text_zh, text_height_zh)
+                fontsize=30,
+            )
             # verify chinese text is wrapped
             self.assertIn("\n", wrapped_text_zh)
-        except Exception as e:
-            self.fail(f"test wrap_text failed: {str(e)}")
 
     def test_rounded_subtitle_background_clip_has_transparent_corners(self):
         """
