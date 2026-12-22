@@ -1,11 +1,14 @@
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
+from PIL import ImageFont
 
 from app.models.schema import VideoParams
 from app.services import video
+from test.services.fonts import write_test_font
 
 
 class TestSubtitleBackgroundSettings(unittest.TestCase):
@@ -82,19 +85,23 @@ class TestSubtitleBackgroundSettings(unittest.TestCase):
         中文长句按字符换行时，句号等闭合标点不能独占一行，否则字幕背景
         会被一个单独的小点撑高。这里复现大字号中文长句的边界情况。
         """
-        font_path = (
-            Path(__file__).parent.parent.parent
-            / "resource"
-            / "fonts"
-            / "MicrosoftYaHeiBold.ttc"
-        )
+        text = "如果你调整字号，中文笔画也不能被黑色背景遮挡。"
+        fontsize = 72
+        with tempfile.TemporaryDirectory() as temp_dir:
+            font_path = write_test_font(temp_dir)
+            # 寬度剛好容納句號以外的文字，確保不論用哪個字型都會走到
+            # 「句號被擠到下一行」的邊界情況。
+            left, _, right, _ = ImageFont.truetype(font_path, fontsize).getbbox(
+                text[:-1]
+            )
 
-        wrapped_text, _ = video.wrap_text(
-            "如果你调整字号，中文笔画也不能被黑色背景遮挡。",
-            max_width=1642,
-            font=str(font_path),
-            fontsize=72,
-        )
+            wrapped_text, _ = video.wrap_text(
+                text,
+                max_width=right - left,
+                font=font_path,
+                fontsize=fontsize,
+            )
 
+        self.assertIn("\n", wrapped_text)
         self.assertNotIn("\n。", wrapped_text)
         self.assertIn("挡。", wrapped_text)
