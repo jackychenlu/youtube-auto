@@ -52,13 +52,20 @@ def get_application() -> FastAPI:
 
 app = get_application()
 
+
+def get_cors_origins() -> list[str]:
+    """跨來源網頁預設不開放，由 CORS_ALLOWED_ORIGINS（逗號分隔）明確列出。"""
+    value = os.getenv("CORS_ALLOWED_ORIGINS", "")
+    return [origin.strip() for origin in value.split(",") if origin.strip()]
+
+
 # Configures the CORS middleware for the FastAPI app
-cors_allowed_origins_str = os.getenv("CORS_ALLOWED_ORIGINS", "")
-origins = cors_allowed_origins_str.split(",") if cors_allowed_origins_str else ["*"]
+origins = get_cors_origins()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=True,
+    # 萬用來源不搭配憑證。
+    allow_credentials="*" not in origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -932,7 +932,11 @@ class TestSocialMetadata(unittest.TestCase):
         )
 
         with patch.object(llm, "_generate_response", return_value=llm_response):
-            response = TestClient(app).post(
+            # 未設定 api_key 時 API 只接受本機請求，這裡模擬本機連線。
+            client = TestClient(
+                app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000)
+            )
+            response = client.post(
                 "/api/v1/social-metadata",
                 json=request_body,
             )

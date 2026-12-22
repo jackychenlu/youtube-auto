@@ -1,4 +1,15 @@
+# API 服務監聽位址，預設只有本機可連；環境變數 MPT_API_HOST 優先。
+# API listen address, local only by default. MPT_API_HOST overrides it.
+# listen_host = "127.0.0.1"
+# listen_port = 8080
+
 [app]
+# API 金鑰。設定後，呼叫 /api/v1 必須帶相同的 X-API-Key 標頭。
+# 留空時只接受本機請求；使用 Docker 或開放給其他裝置時必須設定。
+# API key. When set, /api/v1 requires the same value in the X-API-Key header.
+# When empty, only local requests are accepted. Required for Docker or remote use.
+api_key = ""
+
 video_source = "pexels" # "pexels" or "pixabay"
 
 # 是否隐藏配置面板

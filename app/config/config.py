@@ -156,6 +156,14 @@ def save_config():
         f.write(toml.dumps(_cfg))
 
 
+def get_listen_host(cfg: dict) -> str:
+    """
+    API 預設只監聽本機。要讓其他裝置連入，請設定 listen_host 或環境變數
+    MPT_API_HOST，並在 [app] 設定 api_key。
+    """
+    return os.getenv("MPT_API_HOST") or cfg.get("listen_host") or "127.0.0.1"
+
+
 _cfg = load_config()
 app = _cfg.get("app", {})
 whisper = _cfg.get("whisper", {})
@@ -172,7 +180,7 @@ ui = _cfg.get(
 hostname = socket.gethostname()
 
 log_level = _cfg.get("log_level", "DEBUG")
-listen_host = _cfg.get("listen_host", "0.0.0.0")
+listen_host = get_listen_host(_cfg)
 listen_port = _cfg.get("listen_port", 8080)
 project_name = _cfg.get("project_name", "MoneyPrinterTurbo")
 project_description = _cfg.get(

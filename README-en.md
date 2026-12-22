@@ -230,6 +230,9 @@ Open your browser and visit http://127.0.0.1:8501
 
 Open your browser and visit http://127.0.0.1:8080/docs or http://127.0.0.1:8080/redoc
 
+> Before calling the API through Docker or from another device, set `api_key` under `[app]` in `config.toml` and send the same value in the `X-API-Key` header (use Authorize on the docs page).
+> `python main.py` listens on the local machine only by default. Set `MPT_API_HOST` to change the listen address, and `CORS_ALLOWED_ORIGINS` to list the web origins that may call the API.
+
 ### Manual Deployment 📦
 
 #### ① Create a Python Virtual Environment

@@ -223,6 +223,9 @@ docker compose -f docker-compose.release.yml up
 
 打开浏览器，访问 http://127.0.0.1:8080/docs 或者 http://127.0.0.1:8080/redoc
 
+> 通过 Docker 或其他设备调用 API 前，请先在 `config.toml` 的 `[app]` 中设置 `api_key`，并在请求中携带相同的 `X-API-Key` 请求头（文档页面可点击 Authorize 填写）。
+> 直接运行 `python main.py` 时默认只监听本机，可用环境变量 `MPT_API_HOST` 修改监听地址；需要让其他网站的网页调用时，用 `CORS_ALLOWED_ORIGINS` 列出允许的来源。
+
 ### 手动部署 📦
 
 > 视频教程
