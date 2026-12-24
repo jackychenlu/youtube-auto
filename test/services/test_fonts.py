@@ -88,9 +88,11 @@ class TestSubtitleFont(unittest.TestCase):
         self.assertEqual(fonts.resolve_subtitle_font("", "Hello"), good)
 
     def test_font_name_cannot_leave_the_font_directory(self):
-        self.add(self.system, "other.ttf")
+        outside = os.path.join(os.path.dirname(self.project), "outside")
+        os.makedirs(outside)
+        self.add(outside, "other.ttf")
         with self.assertRaises(fonts.FontNotFoundError):
-            fonts.resolve_subtitle_font("../system/other.ttf", "Hello")
+            fonts.resolve_subtitle_font("../outside/other.ttf", "Hello")
 
     def test_task_stops_before_spending_anything_without_fonts(self):
         params = VideoParams(video_subject="test", font_name="")
