@@ -23,7 +23,7 @@ from app.models.schema import (
     VideoParams,
     VideoTransitionMode,
 )
-from app.services import llm, voice
+from app.services import fonts, llm, voice
 from app.services import task as tm
 from app.utils import utils
 
@@ -52,7 +52,6 @@ h1 {
 st.markdown(streamlit_style, unsafe_allow_html=True)
 
 # 定义资源目录
-font_dir = os.path.join(root_dir, "resource", "fonts")
 song_dir = os.path.join(root_dir, "resource", "songs")
 i18n_dir = os.path.join(root_dir, "webui", "i18n")
 config_file = os.path.join(root_dir, "webui", ".streamlit", "webui.toml")
@@ -122,16 +121,6 @@ support_locales = [
     "th-TH",
     "tr-TR",
 ]
-
-
-def get_all_fonts():
-    fonts = []
-    for root, dirs, files in os.walk(font_dir):
-        for file in files:
-            if file.endswith(".ttf") or file.endswith(".ttc"):
-                fonts.append(file)
-    fonts.sort()
-    return fonts
 
 
 def get_all_songs():
@@ -1228,13 +1217,17 @@ with right_panel:
     with st.container(border=True):
         st.write(tr("Subtitle Settings"))
         params.subtitle_enabled = st.checkbox(tr("Enable Subtitles"), value=True)
-        font_names = get_all_fonts()
+        # 空字串代表自动选择；没有放任何字型时也能使用系统字型
+        font_names = ["", *fonts.list_project_fonts()]
         saved_font_name = config.ui.get("font_name", "MicrosoftYaHeiBold.ttc")
-        saved_font_name_index = 0
+        saved_font_name_index = min(1, len(font_names) - 1)
         if saved_font_name in font_names:
             saved_font_name_index = font_names.index(saved_font_name)
         params.font_name = st.selectbox(
-            tr("Font"), font_names, index=saved_font_name_index
+            tr("Font"),
+            font_names,
+            index=saved_font_name_index,
+            format_func=lambda name: name or tr("Auto Select Font"),
         )
         config.ui["font_name"] = params.font_name
 
@@ -1468,6 +1461,16 @@ if start_button:
         st.error(tr("Please Enter the Coverr API Key"))
         scroll_to_bottom()
         st.stop()
+
+    if params.subtitle_enabled and not uploaded_audio_file:
+        try:
+            fonts.resolve_subtitle_font(
+                params.font_name, f"{params.video_subject}{params.video_script}"
+            )
+        except fonts.FontNotFoundError:
+            st.error(tr("Subtitle Font Not Found"))
+            scroll_to_bottom()
+            st.stop()
 
     if uploaded_audio_file:
         task_dir = utils.task_dir(task_id)

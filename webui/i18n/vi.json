@@ -63,6 +63,8 @@
     "Subtitle Settings": "**Cài Đặt Phụ Đề**",
     "Enable Subtitles": "Bật Phụ Đề (Nếu không chọn, các cài đặt dưới đây sẽ không có hiệu lực)",
     "Font": "Phông Chữ Phụ Đề",
+    "Auto Select Font": "Tự động (dùng phông chữ hệ thống)",
+    "Subtitle Font Not Found": "Không tìm thấy phông chữ phụ đề. Hãy đặt tệp .ttf / .ttc / .otf vào resource/fonts hoặc tắt phụ đề",
     "Position": "Vị Trí Phụ Đề",
     "Top": "Trên",
     "Center": "Giữa",

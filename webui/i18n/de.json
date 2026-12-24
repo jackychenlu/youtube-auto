@@ -66,6 +66,8 @@
     "Subtitle Settings": "**Untertitel-Einstellungen**",
     "Enable Subtitles": "Untertitel aktivieren (Wenn diese Option deaktiviert ist, werden die Einstellungen nicht genutzt)",
     "Font": "Schriftart des Untertitels",
+    "Auto Select Font": "Automatisch (verwendet eine Systemschriftart)",
+    "Subtitle Font Not Found": "Keine Schriftart für Untertitel gefunden. Legen Sie eine .ttf-/.ttc-/.otf-Datei in resource/fonts ab oder deaktivieren Sie die Untertitel",
     "Position": "Ausrichtung des Untertitels",
     "Top": "Oben",
     "Center": "Mittig",

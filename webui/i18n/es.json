@@ -65,6 +65,8 @@
     "Subtitle Settings": "**Configuración de subtítulos**",
     "Enable Subtitles": "Activar subtítulos (Si no está marcado, los ajustes siguientes no tendrán efecto)",
     "Font": "Fuente de subtítulos",
+    "Auto Select Font": "Automática (usa una fuente del sistema)",
+    "Subtitle Font Not Found": "No se encontró ninguna fuente para subtítulos. Añade una fuente .ttf / .ttc / .otf en resource/fonts o desactiva los subtítulos",
     "Position": "Posición de subtítulos",
     "Top": "Arriba",
     "Center": "Centro",

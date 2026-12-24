@@ -35,6 +35,7 @@ from app.models.schema import (
     VideoParams,
     VideoTransitionMode,
 )
+from app.services import fonts
 from app.services.utils import video_effects
 from app.utils import file_security, utils
 
@@ -915,12 +916,9 @@ def generate_video(
     output_dir = os.path.dirname(output_file)
 
     font_path = ""
-    if params.subtitle_enabled:
-        if not params.font_name:
-            params.font_name = "STHeitiMedium.ttc"
-        font_path = os.path.join(utils.font_dir(), params.font_name)
-        if os.name == "nt":
-            font_path = font_path.replace("\\", "/")
+    if params.subtitle_enabled and subtitle_path and os.path.exists(subtitle_path):
+        with open(subtitle_path, encoding="utf-8") as fp:
+            font_path = fonts.resolve_subtitle_font(params.font_name, fp.read())
 
         logger.info(f"  ⑤ font: {font_path}")
 

@@ -61,6 +61,8 @@
     "Subtitle Settings": "**Altyazı Ayarları**",
     "Enable Subtitles": "Altyazıları Etkinleştir (İşaretlenmezse aşağıdaki ayarlar geçerli olmaz)",
     "Font": "Altyazı Fontu",
+    "Auto Select Font": "Otomatik (sistem yazı tipi kullanılır)",
+    "Subtitle Font Not Found": "Altyazı yazı tipi bulunamadı. resource/fonts klasörüne bir .ttf / .ttc / .otf yazı tipi ekleyin veya altyazıları kapatın",
     "Position": "Altyazı Konumu",
     "Top": "Üst",
     "Center": "Orta",

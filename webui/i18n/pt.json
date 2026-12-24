@@ -54,6 +54,8 @@
     "Subtitle Settings": "**Configurações de Legendas**",
     "Enable Subtitles": "Ativar Legendas (Se desmarcado, as configurações abaixo não terão efeito)",
     "Font": "Fonte da Legenda",
+    "Auto Select Font": "Automática (usa uma fonte do sistema)",
+    "Subtitle Font Not Found": "Nenhuma fonte de legenda encontrada. Coloque uma fonte .ttf / .ttc / .otf em resource/fonts ou desative as legendas",
     "Position": "Posição da Legenda",
     "Top": "Superior",
     "Center": "Centralizar",
