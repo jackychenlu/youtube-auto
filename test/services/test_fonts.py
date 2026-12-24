@@ -59,6 +59,15 @@ class TestSubtitleFont(unittest.TestCase):
         project = self.add(self.project, "mine.ttf")
         self.assertEqual(fonts.resolve_subtitle_font(None, "Hello"), os.path.realpath(project))
 
+    def test_other_installed_fonts_are_the_last_resort(self):
+        self.add(self.system, "Wingdings.ttf")
+        self.add(self.system, "Some-Italic.ttf")
+        other = self.add(self.system, "Unlisted-Regular.ttf")
+        self.assertEqual(fonts.resolve_subtitle_font("", "Hello"), other)
+        fonts._system_fonts.cache_clear()
+        preferred = self.add(self.system, "second.ttf")
+        self.assertEqual(fonts.resolve_subtitle_font("", "Hello"), preferred)
+
     def test_font_that_can_display_the_script_is_preferred(self):
         self.add(self.system, "First.ttf")
         better = self.add(self.system, "second.ttf")

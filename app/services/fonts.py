@@ -1,6 +1,7 @@
 """字幕字型：优先使用 resource/fonts 里的字型，没有时改用系统已安装的字型。"""
 
 import os
+import re
 import sys
 from functools import lru_cache
 
@@ -27,6 +28,9 @@ _LINUX_FONTS = (
     "wqy-zenhei.ttc", "wqy-microhei.ttc", "DroidSansFallbackFull.ttf",
     "NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans.ttf",
 )
+
+# 字符位置放的是图案，或不适合当字幕的字型
+_UNSUITABLE = re.compile(r"wingding|webding|symbol|emoji|icon|marlett|mdl2|italic|oblique|mono", re.IGNORECASE)
 
 
 class FontNotFoundError(RuntimeError):
@@ -59,14 +63,17 @@ def _system_font_locations() -> tuple[tuple[str, ...], list[str]]:
 
 @lru_cache(maxsize=1)
 def _system_fonts() -> tuple[str, ...]:
-    """系统上找得到的候选字型，依优先顺序。"""
+    """系统上的字型：先是常见的候选字型，依优先顺序；再来是其他已安装的字型。"""
     names, directories = _system_font_locations()
     found: dict[str, str] = {}
     for directory in directories:
         for root, _, files in os.walk(directory):
             for file in files:
-                found.setdefault(file.lower(), os.path.join(root, file))
-    return tuple(found[name.lower()] for name in names if name.lower() in found)
+                if file.lower().endswith(FONT_EXTENSIONS):
+                    found.setdefault(file.lower(), os.path.join(root, file))
+    preferred = [found.pop(name.lower()) for name in names if name.lower() in found]
+    others = [found[name] for name in sorted(found) if not _UNSUITABLE.search(name)]
+    return tuple(preferred + others)
 
 
 def _missing_characters(font_path: str, text: str) -> int | None:
