@@ -8,7 +8,7 @@ from loguru import logger
 from app.config import config
 from app.models import const
 from app.models.schema import VideoConcatMode, VideoParams
-from app.services import llm, material, subtitle, video, voice, upload_post
+from app.services import fonts, llm, material, subtitle, video, voice, upload_post
 from app.services import state as sm
 from app.utils import file_security, utils
 
@@ -314,6 +314,19 @@ def generate_final_videos(
 def start(task_id, params: VideoParams, stop_at: str = "video"):
     logger.info(f"start task: {task_id}, stop_at: {stop_at}")
     sm.state.update_task(task_id, state=const.TASK_STATE_PROCESSING, progress=5)
+
+    # 字幕要到最后合成才用到字型。没有字型时先停下来，
+    # 不要等 LLM、语音和素材都花完时间与额度才失败。
+    # 自定义音频不会产生字幕，不需要字型。
+    if stop_at == "video" and params.subtitle_enabled and not params.custom_audio_file:
+        try:
+            fonts.resolve_subtitle_font(
+                params.font_name, f"{params.video_subject}{params.video_script}"
+            )
+        except fonts.FontNotFoundError as exc:
+            logger.error(str(exc))
+            sm.state.update_task(task_id, state=const.TASK_STATE_FAILED)
+            return
 
     # 1. Generate script
     video_script = generate_script(task_id, params)

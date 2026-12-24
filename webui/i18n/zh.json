@@ -65,6 +65,8 @@
     "Subtitle Settings": "**字幕设置**",
     "Enable Subtitles": "启用字幕（若取消勾选，下面的设置都将不生效）",
     "Font": "字幕字体",
+    "Auto Select Font": "自动选择（没有字体文件时使用系统字体）",
+    "Subtitle Font Not Found": "找不到可用的字幕字体，请把 .ttf / .ttc / .otf 字体放进 resource/fonts，或取消勾选“启用字幕”",
     "Position": "字幕位置",
     "Top": "顶部",
     "Center": "中间",

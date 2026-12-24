@@ -65,6 +65,8 @@
     "Subtitle Settings": "**Subtitle Settings**",
     "Enable Subtitles": "Enable Subtitles (If unchecked, the settings below will not take effect)",
     "Font": "Subtitle Font",
+    "Auto Select Font": "Auto (uses a system font when none is added)",
+    "Subtitle Font Not Found": "No subtitle font found. Put a .ttf / .ttc / .otf font into resource/fonts, or disable subtitles",
     "Position": "Subtitle Position",
     "Top": "Top",
     "Center": "Center",

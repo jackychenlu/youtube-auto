@@ -383,6 +383,8 @@ MoneyPrinterTurbo
 
 > 本 repo **不隨附任何字型檔案**（公開前已移除 Microsoft YaHei、STHeiti 等專有字型與來源不明字型）。請自行放入你有權使用的字型，建議使用開源字型，例如 [Noto Sans TC / Noto Sans SC](https://fonts.google.com/noto)（SIL Open Font License），詳見 `resource/fonts/README.md`。字型檔已被 `.gitignore` 排除，不會被提交。
 
+沒有放字型也能產生字幕：字型選「自动选择」（或指定的檔案不存在）時，會從 `resource/fonts` 與系統已安裝的字型裡，挑一個能顯示文案文字的來用。系統也找不到任何字型時，會在開始生成前就停下來提示，不會先花掉 LLM、語音與素材的額度。
+
 ## 常见问题 🤔
 
 ### ❓RuntimeError: No ffmpeg exe could be found
